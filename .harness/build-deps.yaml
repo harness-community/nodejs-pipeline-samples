@@ -1,0 +1,26 @@
+kind: pipeline
+spec:
+  stages:
+  - name: build
+    spec:
+      platform:
+        arch: amd64
+        os: linux
+      steps:
+      - name: npm_install
+        spec:
+          container:
+            image: node
+          script:
+          - npm install
+        type: run
+      - name: docker_build
+        spec:
+          inputs:
+            dry_run: true
+            repo: hello/world
+            tags: latest
+          name: docker
+        type: plugin
+    type: ci
+version: 1
